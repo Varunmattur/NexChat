@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialState, pressKey } from '@/lib/calculator';
+import { initialState, KEYPAD, pressKey } from '@/lib/calculator';
 import type { CalculatorKey, CalculatorState } from '@/types/calculator';
 
 function pressAll(keys: CalculatorKey[], state: CalculatorState = initialState): CalculatorState {
@@ -90,5 +90,22 @@ describe('clear', () => {
 
   it('leaves no pending operand after clearing', () => {
     expect(pressAll(['7', '+', '5', 'C', '3', '=']).display).toBe('3');
+  });
+});
+
+describe('keypad definition', () => {
+  const expectedKeys: CalculatorKey[] = [
+    '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '+', '-', 'x', '/', '=', 'C',
+  ];
+
+  it('contains every calculator key exactly once', () => {
+    const keys = KEYPAD.map((button) => button.key);
+    expect([...keys].sort()).toEqual([...expectedKeys].sort());
+  });
+
+  it('gives every key a non-empty accessible label', () => {
+    for (const button of KEYPAD) {
+      expect(button.label.trim()).not.toBe('');
+    }
   });
 });

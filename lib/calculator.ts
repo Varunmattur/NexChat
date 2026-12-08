@@ -1,4 +1,25 @@
-import type { CalculatorKey, CalculatorState, Operator } from '@/types/calculator';
+import type { CalculatorKey, CalculatorState, KeypadButton, Operator } from '@/types/calculator';
+
+// Laid out row by row for a 4-column grid.
+export const KEYPAD: KeypadButton[] = [
+  { key: '7', label: 'Seven' },
+  { key: '8', label: 'Eight' },
+  { key: '9', label: 'Nine' },
+  { key: '/', label: 'Divide' },
+  { key: '4', label: 'Four' },
+  { key: '5', label: 'Five' },
+  { key: '6', label: 'Six' },
+  { key: 'x', label: 'Multiply' },
+  { key: '1', label: 'One' },
+  { key: '2', label: 'Two' },
+  { key: '3', label: 'Three' },
+  { key: '-', label: 'Subtract' },
+  { key: '0', label: 'Zero' },
+  { key: '.', label: 'Decimal point' },
+  { key: '=', label: 'Equals' },
+  { key: '+', label: 'Add' },
+  { key: 'C', label: 'Clear' },
+];
 
 export const initialState: CalculatorState = {
   display: '0',

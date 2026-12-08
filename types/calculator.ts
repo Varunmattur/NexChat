@@ -10,3 +10,8 @@ export interface CalculatorState {
   operator: Operator | null;
   startNew: boolean;
 }
+
+export interface KeypadButton {
+  key: CalculatorKey;
+  label: string;
+}
