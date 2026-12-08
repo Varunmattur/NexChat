@@ -27,3 +27,33 @@ describe('digit and decimal entry', () => {
     expect(pressAll(['.', '5']).display).toBe('0.5');
   });
 });
+
+describe('operators and equals', () => {
+  it.each<[CalculatorKey[], string]>([
+    [['7', '+', '5', '='], '12'],
+    [['7', '-', '5', '='], '2'],
+    [['7', 'x', '5', '='], '35'],
+    [['7', '/', '2', '='], '3.5'],
+    [['0', '.', '1', '+', '0', '.', '2', '='], '0.3'],
+  ])('%j shows %s', (keys, expected) => {
+    expect(pressAll(keys).display).toBe(expected);
+  });
+
+  it('chains operators left to right', () => {
+    expect(pressAll(['2', '+', '3', 'x', '4', '=']).display).toBe('20');
+  });
+
+  it('replaces the pending operator when pressed twice', () => {
+    expect(pressAll(['7', '+', 'x', '5', '=']).display).toBe('35');
+  });
+
+  it('leaves the display unchanged on = without a pending operator', () => {
+    expect(pressAll(['4', '2', '=']).display).toBe('42');
+  });
+
+  it('starts a new number when a digit follows a result', () => {
+    const state = pressAll(['7', '+', '5', '=', '3']);
+    expect(state.display).toBe('3');
+    expect(state.operator).toBeNull();
+  });
+});
