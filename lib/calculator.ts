@@ -72,6 +72,7 @@ function evaluate(state: CalculatorState): CalculatorState {
 }
 
 export function pressKey(state: CalculatorState, key: CalculatorKey): CalculatorState {
+  if (key === 'C') return initialState;
   if (isOperator(key)) return applyOperator(state, key);
   if (key === '=') return evaluate(state);
   if (/^[0-9.]$/.test(key)) return enterDigit(state, key);

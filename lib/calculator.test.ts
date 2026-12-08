@@ -77,3 +77,18 @@ describe('divide by zero', () => {
     expect(pressAll(['7', '/', '0', '=', '+', '=']).display).toBe('Error');
   });
 });
+
+describe('clear', () => {
+  it.each<[string, CalculatorKey[]]>([
+    ['mid-entry', ['1', '2', '.', '5']],
+    ['with a pending operator', ['7', '+', '5']],
+    ['after a result', ['7', 'x', '5', '=']],
+    ['after Error', ['7', '/', '0', '=']],
+  ])('resets to 0 %s', (_name, keys) => {
+    expect(pressAll([...keys, 'C'])).toEqual(initialState);
+  });
+
+  it('leaves no pending operand after clearing', () => {
+    expect(pressAll(['7', '+', '5', 'C', '3', '=']).display).toBe('3');
+  });
+});
