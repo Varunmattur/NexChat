@@ -18,7 +18,7 @@ Each task is written test first (Vitest in `lib/calculator.test.ts`), then the c
 ## Phase 3: UI
 
 - [X] T007 [AC-5] Code: `components/calculator/Calculator.tsx` (`'use client'`, `useReducer(pressKey)`, display + keypad from `KEYPAD` with `aria-label`s)
-- [ ] T008 [AC-5] Code + verify: `app/calculator/page.tsx` renders `<Calculator />`; run `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`
+- [X] T008 [AC-5] Code + verify: `app/calculator/page.tsx` renders `<Calculator />`; run `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`
 
 ## Coverage
 
