@@ -9,7 +9,7 @@ Each task is written test first (Vitest in `lib/calculator.test.ts`), then the c
 
 ## Phase 2: Core logic (User Story 1, P1)
 
-- [ ] T002 [AC-1] Test + code: calculator types in `types/calculator.ts`; `initialState` and digit/decimal entry in `pressKey` (`lib/calculator.ts`), incl. leading zeros and second `.` ignored
+- [X] T002 [AC-1] Test + code: calculator types in `types/calculator.ts`; `initialState` and digit/decimal entry in `pressKey` (`lib/calculator.ts`), incl. leading zeros and second `.` ignored
 - [ ] T003 [AC-2] Test + code: operators `+ - x /`, `=`, left-to-right chaining, operator replacement and float rounding (`0.1 + 0.2 = 0.3`) in `lib/calculator.ts`
 - [ ] T004 [AC-3] Test + code: divide by zero shows `Error`; next digit starts a fresh calculation in `lib/calculator.ts`
 - [ ] T005 [AC-4] Test + code: `C` resets to `0` with no pending operator/operand from mid-entry, after result and after `Error` in `lib/calculator.ts`
