@@ -57,3 +57,23 @@ describe('operators and equals', () => {
     expect(state.operator).toBeNull();
   });
 });
+
+describe('divide by zero', () => {
+  it('shows Error when dividing by zero', () => {
+    expect(pressAll(['7', '/', '0', '=']).display).toBe('Error');
+  });
+
+  it('shows Error when a chained operator divides by zero', () => {
+    expect(pressAll(['7', '/', '0', '+']).display).toBe('Error');
+  });
+
+  it('starts a fresh calculation on the next digit after Error', () => {
+    const state = pressAll(['7', '/', '0', '=', '3']);
+    expect(state).toEqual({ ...initialState, display: '3' });
+    expect(pressAll(['+', '2', '='], state).display).toBe('5');
+  });
+
+  it('ignores operators and = while showing Error', () => {
+    expect(pressAll(['7', '/', '0', '=', '+', '=']).display).toBe('Error');
+  });
+});

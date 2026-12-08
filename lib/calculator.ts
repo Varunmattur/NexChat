@@ -17,6 +17,15 @@ function enterDigit(state: CalculatorState, key: CalculatorKey): CalculatorState
   return { ...state, display: state.display === '0' ? key : state.display + key };
 }
 
+export const ERROR_DISPLAY = 'Error';
+
+const errorState: CalculatorState = {
+  display: ERROR_DISPLAY,
+  operand: null,
+  operator: null,
+  startNew: true,
+};
+
 const OPERATORS: readonly string[] = ['+', '-', 'x', '/'];
 
 function isOperator(key: CalculatorKey): key is Operator {
@@ -42,6 +51,7 @@ function formatNumber(value: number): string {
 }
 
 function applyOperator(state: CalculatorState, operator: Operator): CalculatorState {
+  if (state.display === ERROR_DISPLAY) return state;
   if (state.operator !== null && state.startNew) {
     return { ...state, operator };
   }
@@ -50,12 +60,14 @@ function applyOperator(state: CalculatorState, operator: Operator): CalculatorSt
     return { ...state, operand: value, operator, startNew: true };
   }
   const result = calculate(state.operand, state.operator, value);
+  if (!Number.isFinite(result)) return errorState;
   return { display: formatNumber(result), operand: result, operator, startNew: true };
 }
 
 function evaluate(state: CalculatorState): CalculatorState {
   if (state.operator === null || state.operand === null) return state;
   const result = calculate(state.operand, state.operator, Number(state.display));
+  if (!Number.isFinite(result)) return errorState;
   return { display: formatNumber(result), operand: null, operator: null, startNew: true };
 }
 
