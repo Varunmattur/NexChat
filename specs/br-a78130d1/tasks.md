@@ -14,7 +14,7 @@ Each task writes its test first, then the code. Build Room limits: ≤8 tasks, ~
 
 ## Phase 3: Polish
 
-- [ ] T004 [AC-1, AC-2, AC-3] Verify `npm test`, `npm run lint`, `npm run typecheck`, `npm run build` pass
+- [X] T004 [AC-1, AC-2, AC-3] Verify `npm test`, `npm run lint`, `npm run typecheck`, `npm run build` pass
 
 ## Dependencies
 
