@@ -9,13 +9,14 @@ import type { Conversation } from '@/types/chat';
 interface ChatWindowProps {
   conversation: Conversation | null;
   onSend: (text: string) => void;
+  onStart?: () => void;
 }
 
-export default function ChatWindow({ conversation, onSend }: ChatWindowProps) {
+export default function ChatWindow({ conversation, onSend, onStart }: ChatWindowProps) {
   if (!conversation) {
     return (
       <main className="hidden flex-1 items-center justify-center bg-background md:flex">
-        <EmptyState />
+        <EmptyState onStart={onStart} />
       </main>
     );
   }

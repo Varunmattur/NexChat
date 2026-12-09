@@ -19,6 +19,9 @@ export default function InboxLayout() {
     );
   };
 
+  const handleStart =
+    conversations.length > 0 ? () => handleSelect(conversations[0].id) : undefined;
+
   const handleSend = (text: string) => {
     if (!activeId || !text.trim()) return;
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -54,6 +57,7 @@ export default function InboxLayout() {
       <ChatWindow
         conversation={activeConversation}
         onSend={handleSend}
+        onStart={handleStart}
       />
     </div>
   );
