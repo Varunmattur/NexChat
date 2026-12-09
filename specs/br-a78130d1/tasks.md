@@ -9,7 +9,7 @@ Each task writes its test first, then the code. Build Room limits: ≤8 tasks, ~
 
 ## Phase 2: User Story 1 - Start chatting from the welcome screen (P1)
 
-- [ ] T002 [AC-1, AC-2] Test + code: welcome heading "Welcome to Nexus Chat" and accessible "Start chatting" button (disabled without `onStart`) in components/chat/EmptyState.tsx, tests in components/chat/EmptyState.test.tsx
+- [X] T002 [AC-1, AC-2] Test + code: welcome heading "Welcome to Nexus Chat" and accessible "Start chatting" button (disabled without `onStart`) in components/chat/EmptyState.tsx, tests in components/chat/EmptyState.test.tsx
 - [ ] T003 [AC-1, AC-3] Test + code: pass `onStart` through components/chat/ChatWindow.tsx and select `conversations[0]` in components/chat/InboxLayout.tsx; test in components/chat/InboxLayout.test.tsx (welcome shown initially, click opens first conversation header + messages)
 
 ## Phase 3: Polish
